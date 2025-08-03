@@ -3,7 +3,7 @@ compiler := g++ -std=c++17 -c
 linker := g++ -std=c++17
 
 nvidia_external_dependencies := cuda
-external_dependencies := $(nvidia_external_dependencies) gtk4
+external_dependencies := $(nvidia_external_dependencies) blixt-test
 
 source_path := ./sources
 release_objects_path := .release_objects
@@ -13,8 +13,8 @@ release_dependencies_path := .release_dependencies
 test_dependencies_path := .test_dependencies
 debug_dependencies_path := .debug_dependencies
 
-nvidia_compiler_flags := -I$(source_path) -I/usr/local/include/blixttest/ $(shell pkg-config -cflags $(nvidia_external_dependencies))
-compiler_flags := -I$(source_path) -I/usr/local/include/blixttest/ $(shell pkg-config -cflags $(external_dependencies))
+nvidia_compiler_flags := -I$(source_path) $(shell pkg-config -cflags $(nvidia_external_dependencies))
+compiler_flags := -I$(source_path) $(shell pkg-config -cflags $(external_dependencies))
 linker_flags := $(shell pkg-config -libs $(external_dependencies)) -lstdc++
 test_linker_flags := -L/usr/local/lib/ -lblixttest
 

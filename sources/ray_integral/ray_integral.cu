@@ -14,7 +14,7 @@ thrust::device_vector<float>
 
 __device__ float nucray::ray_integral::operator()(nucray::ray &r) const {
         float previous = 0.0f;
-        float parameter = 0;
+        float parameter = 0.0f;
         float accumulator = 0.0f;
         for (int i = 0; i <= num_steps; i++) {
                 float current = density(r.get_point(parameter));
